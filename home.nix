@@ -12,7 +12,8 @@
     zed-editor
     discord
     helium
-    ghostty
+    keepassxc
+    gh
   ];
 
   programs.bash = {
@@ -31,8 +32,13 @@
   };
 
   programs.ghostty = {
-    themes = "Catppuccin Mocha";
+    enable = true;
+    settings = {
+      theme = "Catppuccin Mocha";
+    };
   };
+
+  programs.direnv.enable = true;
 
   programs.home-manager.enable = true;
 }
