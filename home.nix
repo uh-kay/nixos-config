@@ -12,7 +12,15 @@
     zed-editor
     discord
     helium
+    ghostty
   ];
+
+  programs.bash = {
+    enable = true;
+    shellAliases = {
+      rebuild = "sudo nixos-rebuild switch --flake /home/uhkay/nixos-config#nixos";
+    };
+  };
 
   programs.git = {
     enable = true;
@@ -20,6 +28,10 @@
       name = "uh-kay";
       email = "konstantius.kevin@gmail.com";
     };
+  };
+
+  programs.ghostty = {
+    themes = "Catppuccin Mocha";
   };
 
   programs.home-manager.enable = true;
