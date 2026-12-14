@@ -13,7 +13,6 @@
     discord
     helium
     keepassxc
-    gh
   ];
 
   programs.bash = {
@@ -29,6 +28,11 @@
       name = "uh-kay";
       email = "konstantius.kevin@gmail.com";
     };
+  };
+
+  programs.gh = {
+    enable = true;
+    gitCredentialHelper.enable = true;
   };
 
   programs.ghostty = {
