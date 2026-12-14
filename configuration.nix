@@ -86,6 +86,7 @@
 
   nixpkgs.overlays = [
     inputs.antigravity-nix.overlays.default
+    inputs.helium.overlays.default
     # Workaround for nixpkgs discord 1.0.171 missing localModulesRoot in build_info.json
     (final: prev: {
       discord = prev.discord.override {

@@ -11,6 +11,7 @@
     google-antigravity
     zed-editor
     discord
+    helium
   ];
 
   programs.git = {
