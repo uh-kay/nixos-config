@@ -19,6 +19,7 @@
     enable = true;
     shellAliases = {
       rebuild = "sudo nixos-rebuild switch --flake /home/uhkay/nixos-config#nixos";
+      update = "nix flake update --flake /home/uhkay/nixos-config && rebuild";
     };
   };
 
