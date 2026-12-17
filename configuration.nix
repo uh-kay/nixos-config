@@ -46,6 +46,12 @@
   };
   services.displayManager.defaultSession = "plasma";
   services.desktopManager.plasma6.enable = true;
+  environment.plasma6.excludePackages = with pkgs; [
+    kdePackages.okular
+  ];
+  xdg.mime.defaultApplications = {
+    "application/pdf" = "org.gnome.Papers.desktop";
+  };
 
   # Configure keymap in X11
   services.xserver.xkb = {

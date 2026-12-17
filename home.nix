@@ -13,6 +13,7 @@
     discord
     helium
     keepassxc
+    papers
   ];
 
   programs.bash = {
