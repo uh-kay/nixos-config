@@ -14,6 +14,8 @@
     helium
     keepassxc
     papers
+    qbittorrent
+    celluloid
   ];
 
   programs.bash = {
