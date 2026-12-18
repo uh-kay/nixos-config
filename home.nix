@@ -17,6 +17,7 @@
     qbittorrent
     celluloid
     signal-desktop
+    tokei
   ];
 
   programs.bash = {
