@@ -16,6 +16,7 @@
     papers
     qbittorrent
     celluloid
+    signal
   ];
 
   programs.bash = {
