@@ -18,6 +18,7 @@
     celluloid
     signal-desktop
     tokei
+    librewolf
   ];
 
   programs.bash = {
