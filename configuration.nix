@@ -115,20 +115,6 @@
           );
       };
     })
-    # Workaround for nixpkgs discord 1.0.171 missing localModulesRoot in build_info.json
-    (final: prev: {
-      discord = prev.discord.override {
-        unwrappedDiscord = prev.discord.unwrappedDiscord.overrideAttrs (old: {
-          nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ prev.jq ];
-          postInstall = (old.postInstall or "") + ''
-            jq --arg root "$out/opt/Discord/modules" \
-              '. + { disableUpdater: true, localModulesRoot: $root }' \
-              "$out/opt/Discord/resources/build_info.json" > "$TMPDIR/build_info.json"
-            install -m444 "$TMPDIR/build_info.json" "$out/opt/Discord/resources/build_info.json"
-          '';
-        });
-      };
-    })
   ];
 
   # List packages installed in system profile.
