@@ -50,9 +50,24 @@
 
   programs.zed-editor = {
     enable = true;
+    extensions = [
+      "catppuccin"
+      "catppuccin-icons"
+      "gleam"
+    ];
+    extraPackages = with pkgs; [
+      nixd
+      gleam
+    ];
     userSettings = {
+      theme = {
+        mode = "dark";
+        light = "Catppuccin Latte";
+        dark = "Catppuccin Mocha";
+      };
+      icon_theme = "Catppuccin Mocha";
       languages.Nix = {
-        enable_language_server = false;
+        language_servers = [ "nixd" "!nil" ];
       };
     };
   };
