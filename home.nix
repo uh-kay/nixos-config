@@ -54,6 +54,10 @@
       "catppuccin"
       "catppuccin-icons"
       "gleam"
+      "sql"
+      "toml"
+      "html"
+      "git-firefly"
     ];
     extraPackages = with pkgs; [
       nixd
