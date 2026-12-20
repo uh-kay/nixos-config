@@ -12,6 +12,7 @@
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.configurationLimit = 4;
   boot.loader.efi.canTouchEfiVariables = true;
 
   # Use latest kernel.
@@ -95,6 +96,16 @@
 
   # Enable flakes
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  # Automatically prune old generations (keep current + last 3) and garbage collect
+  programs.nh = {
+    enable = true;
+    flake = "/home/uhkay/nixos-config";
+    clean = {
+      enable = true;
+      extraArgs = "--keep 4";
+    };
+  };
 
   nixpkgs.overlays = [
     inputs.antigravity-nix.overlays.default
