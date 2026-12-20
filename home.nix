@@ -9,7 +9,6 @@
   home.packages = with pkgs; [
     ripgrep
     google-antigravity
-    zed-editor
     discord
     helium
     keepassxc
@@ -46,6 +45,15 @@
     enable = true;
     settings = {
       theme = "Catppuccin Mocha";
+    };
+  };
+
+  programs.zed-editor = {
+    enable = true;
+    userSettings = {
+      languages.Nix = {
+        enable_language_server = false;
+      };
     };
   };
 
