@@ -150,6 +150,12 @@
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
 
+  # LocalSend (LAN file sharing; opens TCP/UDP 53317 in firewall)
+  programs.localsend = {
+    enable = true;
+    openFirewall = true;
+  };
+
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
   # networking.firewall.allowedUDPPorts = [ ... ];

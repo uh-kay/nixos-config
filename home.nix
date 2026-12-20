@@ -18,7 +18,6 @@
     signal-desktop
     tokei
     librewolf
-    localsend
   ];
 
   programs.bash = {
