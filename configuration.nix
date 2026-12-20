@@ -111,7 +111,8 @@
     inputs.antigravity-nix.overlays.default
     inputs.helium.overlays.default
     # Workaround for antigravity-nix 2.42.0: upstream renamed the binary from
-    # `antigravity` to `antigravity-app`, while the wrapper still execs `antigravity`.
+    # `antigravity` to `antigravity-app`, while the wrapper still execs `antigravity`
+    # and the desktop entry still declares `StartupWMClass=Antigravity`.
     (final: prev: {
       google-antigravity = prev.google-antigravity.override {
         writeShellScript = name: text:
@@ -124,6 +125,10 @@
             else
               text
           );
+        makeDesktopItem = args:
+          prev.makeDesktopItem (args // {
+            startupWMClass = "antigravity-app";
+          });
       };
     })
   ];
