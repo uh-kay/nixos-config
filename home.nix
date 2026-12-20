@@ -23,8 +23,8 @@
   programs.bash = {
     enable = true;
     shellAliases = {
-      rebuild = "sudo nixos-rebuild switch --flake /home/uhkay/nixos-config#nixos";
-      update = "nix flake update --flake /home/uhkay/nixos-config && rebuild";
+      rebuild = "nh os switch";
+      update = "nh os switch --update";
     };
   };
 
