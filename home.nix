@@ -18,6 +18,7 @@
     signal-desktop
     tokei
     librewolf
+    jq
   ];
 
   programs.bash = {
