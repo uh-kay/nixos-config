@@ -96,6 +96,20 @@
     };
   };
 
+  xdg.dataFile."applications/antigravity.desktop".text = ''
+    [Desktop Entry]
+    Categories=Development;IDE;
+    Comment=Next-generation agentic IDE
+    Exec=antigravity %U
+    Icon=antigravity
+    MimeType=x-scheme-handler/antigravity;
+    Name=Google Antigravity
+    StartupNotify=true
+    StartupWMClass=antigravity-app
+    Type=Application
+    Version=1.5
+  '';
+
   programs.direnv.enable = true;
 
   programs.home-manager.enable = true;
