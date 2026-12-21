@@ -107,27 +107,6 @@
   nixpkgs.overlays = [
     inputs.antigravity-nix.overlays.default
     inputs.helium.overlays.default
-    # Workaround for antigravity-nix 2.42.0: upstream renamed the binary from
-    # `antigravity` to `antigravity-app`, while the wrapper still execs `antigravity`
-    # and the desktop entry still declares `StartupWMClass=Antigravity`.
-    (final: prev: {
-      google-antigravity = prev.google-antigravity.override {
-        writeShellScript = name: text:
-          prev.writeShellScript name (
-            if name == "google-antigravity2-wrapper" then
-              builtins.replaceStrings
-                [ "/lib/google-antigravity2/antigravity " ]
-                [ "/lib/google-antigravity2/antigravity-app " ]
-                text
-            else
-              text
-          );
-        makeDesktopItem = args:
-          prev.makeDesktopItem (args // {
-            startupWMClass = "antigravity-app";
-          });
-      };
-    })
   ];
 
   # List packages installed in system profile.

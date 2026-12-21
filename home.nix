@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 
 {
   home.username = "uhkay";
@@ -73,6 +73,26 @@
       languages.Nix = {
         language_servers = [ "nixd" "!nil" ];
       };
+    };
+  };
+
+  xdg.desktopEntries.youtube-music = {
+    name = "YouTube Music";
+    genericName = "Music Player";
+    comment = "Stream music on YouTube Music";
+    exec = "${lib.getExe pkgs.helium} --app=https://music.youtube.com";
+    icon = "${pkgs.writeText "youtube-music.svg" ''
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+        <circle cx="96" cy="96" r="88" fill="#FF0000"/>
+        <circle cx="96" cy="96" r="52" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+        <polygon points="82,70 82,122 124,96" fill="#FFFFFF"/>
+      </svg>
+    ''}";
+    terminal = false;
+    type = "Application";
+    categories = [ "AudioVideo" "Audio" "Music" "Player" ];
+    settings = {
+      StartupWMClass = "chrome-music.youtube.com__-Default";
     };
   };
 
