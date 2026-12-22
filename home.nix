@@ -12,7 +12,7 @@
     discord
     helium
     keepassxc
-    papers
+    evince # Switched from papers due to missing bookmark feature
     qbittorrent
     celluloid
     signal-desktop

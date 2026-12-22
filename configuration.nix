@@ -51,7 +51,7 @@
     kdePackages.okular
   ];
   xdg.mime.defaultApplications = {
-    "application/pdf" = "org.gnome.Papers.desktop";
+    "application/pdf" = "org.gnome.Evince.desktop";
   };
 
   # Configure keymap in X11
