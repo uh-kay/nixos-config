@@ -13,6 +13,7 @@
     helium
     keepassxc
     evince # Switched from papers due to missing bookmark feature
+    nautilus
     qbittorrent
     celluloid
     signal-desktop

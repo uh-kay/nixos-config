@@ -52,7 +52,11 @@
   ];
   xdg.mime.defaultApplications = {
     "application/pdf" = "org.gnome.Evince.desktop";
+    "inode/directory" = "org.gnome.Nautilus.desktop";
   };
+
+  # Enable GVfs for Nautilus (trash, removable drives, network mounts)
+  services.gvfs.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
