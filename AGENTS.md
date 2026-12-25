@@ -6,7 +6,7 @@ Guidance for AI coding agents working in this repository.
 
 Personal **NixOS 26.11** flake configuration with integrated **Home Manager** for host `nixos` (`x86_64-linux`) and user `uhkay`.
 
-- Desktop: KDE Plasma 6 on Wayland (SDDM)
+- Desktop: KDE Plasma 6
 - Theme preference: Catppuccin Mocha (Ghostty, Zed)
 - Rebuild helper: `nh` (configured for `/home/uhkay/nixos-config`)
 
