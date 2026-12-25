@@ -14,7 +14,6 @@
     keepassxc
     evince # Switched from papers due to missing bookmark feature
     nautilus
-    adwaita-icon-theme
     qbittorrent
     celluloid
     signal-desktop
@@ -22,15 +21,6 @@
     librewolf
     jq
   ];
-
-  dconf.settings."org/gnome/desktop/interface" = {
-    icon-theme = "Adwaita";
-  };
-
-  programs.plasma = {
-    enable = true;
-    workspace.iconTheme = "Adwaita";
-  };
 
   programs.bash = {
     enable = true;
