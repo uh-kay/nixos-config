@@ -70,3 +70,9 @@ Before finishing a change:
 1. Ensure any newly created files are staged with `git add` if they need to be evaluated by Nix.
 2. Run `nix flake check` or `nh os build` to verify the configuration evaluates and builds cleanly (unless blocked by environment/network constraints, in which case report clearly).
 3. Do not run `nh os switch` or `nixos-rebuild switch` unless the user explicitly asks to apply the configuration.
+
+## Commit Message Convention
+
+- **Draft a commit message** after finishing changes (unless the user only asked a question), without running `git commit` unless asked.
+- **Keep the commit title (subject line) lowercase** (e.g. `add snapshot filtering`, `improve catppuccin mocha icon`).
+- Writing a detailed commit body explaining what changed and why is encouraged whenever helpful—just keep the title line lowercase.

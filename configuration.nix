@@ -41,10 +41,7 @@
   i18n.defaultLocale = "en_US.UTF-8";
 
   # Enable the KDE Plasma 6 Desktop Environment (Wayland).
-  services.displayManager.sddm = {
-    enable = true;
-    wayland.enable = true;
-  };
+  services.displayManager.plasma-login-manager.enable = true;
   services.displayManager.defaultSession = "plasma";
   services.desktopManager.plasma6.enable = true;
   environment.plasma6.excludePackages = with pkgs; [
