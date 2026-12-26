@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, host, ... }:
 
 {
   home.username = "uhkay";
@@ -27,8 +27,8 @@
   programs.bash = {
     enable = true;
     shellAliases = {
-      rebuild = "nh os switch";
-      update = "nh os switch --update";
+      rebuild = "nh os switch -H ${host}";
+      update = "nh os switch --update -H ${host}";
     };
   };
 

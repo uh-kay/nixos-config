@@ -38,12 +38,12 @@ Personal **NixOS 26.11** flake configuration with integrated **Home Manager** fo
   ```bash
   nh os switch -H <host>
   ```
-  (User shell alias: `rebuild` — pass `-H pc` or `-H laptop` since `networking.hostName` is `nixos`.)
+  (User shell alias: `rebuild`, which automatically includes `-H <host>`.)
 - **Update inputs and switch (only run when explicitly asked):**
   ```bash
   nh os switch --update -H <host>
   ```
-  (User shell alias: `update` — pass `-H pc` or `-H laptop`. To update lockfile only: `nix flake update` or `nix flake update <input>`.)
+  (User shell alias: `update`, which automatically includes `-H <host>`. To update lockfile only: `nix flake update` or `nix flake update <input>`.)
 
 ## Conventions & Rules
 

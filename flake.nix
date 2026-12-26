@@ -29,8 +29,8 @@
 
   outputs = { self, nixpkgs, home-manager, antigravity-nix, helium, ... }@inputs:
     let
-      mkHost = hostDir: nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
+      mkHost = host: hostDir: nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs host; };
         system = "x86_64-linux";
         modules = [
           hostDir
@@ -39,7 +39,7 @@
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            home-manager.extraSpecialArgs = { inherit inputs; };
+            home-manager.extraSpecialArgs = { inherit inputs host; };
             home-manager.users.uhkay = import ./home.nix;
           }
         ];
@@ -47,8 +47,8 @@
     in
     {
       nixosConfigurations = {
-        pc = mkHost ./hosts/pc;
-        laptop = mkHost ./hosts/laptop;
+        pc = mkHost "pc" ./hosts/pc;
+        laptop = mkHost "laptop" ./hosts/laptop;
       };
     };
 }
