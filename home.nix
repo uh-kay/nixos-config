@@ -21,6 +21,7 @@
     librewolf
     jq
     mediawriter
+    pinta
   ];
 
   programs.bash = {
