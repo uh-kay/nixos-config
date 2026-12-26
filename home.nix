@@ -113,6 +113,11 @@
     Version=1.5
   '';
 
+  programs.plasma = {
+    enable = true;
+    workspace.lookAndFeel = "org.kde.breezedark.desktop";
+  };
+
   programs.direnv.enable = true;
 
   programs.home-manager.enable = true;
