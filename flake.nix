@@ -27,7 +27,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, antigravity-nix, helium, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, plasma-manager, antigravity-nix, helium, ... }@inputs:
     let
       mkHost = host: hostDir: nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs host; };
@@ -40,6 +40,7 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.extraSpecialArgs = { inherit inputs host; };
+            home-manager.sharedModules = [ plasma-manager.homeModules.plasma-manager ];
             home-manager.users.uhkay = import ./home.nix;
           }
         ];
