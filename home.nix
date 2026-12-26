@@ -20,6 +20,7 @@
     tokei
     librewolf
     jq
+    mediawriter
   ];
 
   programs.bash = {
