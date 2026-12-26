@@ -1,6 +1,6 @@
 # Installation & Usage
 
-Personal NixOS 26.11 flake configuration with integrated Home Manager (`nixos`, `x86_64-linux`, KDE Plasma 6).
+Personal NixOS 26.11 flake configuration with integrated Home Manager (`pc` / `laptop`, `x86_64-linux`, KDE Plasma 6).
 
 ## Fresh NixOS Install
 
@@ -13,19 +13,19 @@ Personal NixOS 26.11 flake configuration with integrated Home Manager (`nixos`, 
    cd ~/nixos-config
    ```
 
-3. **Replace `hardware-configuration.nix`** with the one generated for your machine:
+3. **Add or update the host's `hardware-configuration.nix`** under `hosts/<host>/`:
 
    ```bash
-   cp /etc/nixos/hardware-configuration.nix ./hardware-configuration.nix
+   cp /etc/nixos/hardware-configuration.nix ./hosts/<host>/hardware-configuration.nix
    ```
 
-   *(If installing on a different machine or for a different user, review `time.timeZone`, `networking.hostName`, and `users.users` in `configuration.nix`, plus `home.username` and Git settings in `home.nix`.)*
+   *(For a new machine, also create `hosts/<host>/default.nix`, register it in `flake.nix`, and stage the new files with `git add`. If installing for a different user, review `time.timeZone` and `users.users` in `configuration.nix`, plus `home.username` and Git settings in `home.nix`.)*
 
-4. **Apply the configuration:**
+4. **Apply the configuration** (using `pc` or `laptop` for `<host>`):
 
    ```bash
    sudo nixos-rebuild switch \
-     --flake .#nixos \
+     --flake .#<host> \
      --option experimental-features "nix-command flakes"
    ```
 
@@ -37,9 +37,9 @@ Once switched, flakes and `nh` are enabled along with shell aliases in `home.nix
 
 | Command | Action |
 | --- | --- |
-| `rebuild` (`nh os switch`) | Rebuild and activate configuration changes |
-| `update` (`nh os switch --update`) | Update `flake.lock` inputs and rebuild |
-| `nh os build` | Build without activating (dry test) |
+| `rebuild -H <host>` (`nh os switch -H <host>`) | Rebuild and activate configuration changes (`pc` or `laptop`) |
+| `update -H <host>` (`nh os switch --update -H <host>`) | Update `flake.lock` inputs and rebuild (`pc` or `laptop`) |
+| `nh os build -H <host>` | Build without activating (dry test) |
 | `nix flake check` | Validate flake evaluation |
 
 > **Note:** Flakes only see Git-tracked files. Run `git add <file>` before rebuilding whenever you add a new file.

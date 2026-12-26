@@ -5,10 +5,7 @@
 { config, pkgs, inputs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  # Host-specific hardware configuration and hostname live under hosts/<host>/.
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
