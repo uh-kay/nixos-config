@@ -62,11 +62,13 @@
       "sql"
       "toml"
       "html"
+      "php"
       "git-firefly"
     ];
     extraPackages = with pkgs; [
       nixd
       gleam
+      phpantom-lsp
     ];
     userSettings = {
       theme = {
@@ -75,8 +77,19 @@
         dark = "Catppuccin Mocha";
       };
       icon_theme = "Catppuccin Mocha";
-      languages.Nix = {
-        language_servers = [ "nixd" "!nil" ];
+      languages = {
+        Nix = {
+          language_servers = [ "nixd" "!nil" ];
+        };
+        PHP = {
+          language_servers = [
+            "phpantom"
+            "!phpactor"
+            "!intelephense"
+            "!phptools"
+            "..."
+          ];
+        };
       };
     };
   };

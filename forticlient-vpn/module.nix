@@ -84,8 +84,17 @@ let
 
   fctCli = mkNixLdWrapper "forticlient" "/opt/forticlient/forticlient-cli";
   fctVpn = mkNixLdWrapper "fortivpn" "/opt/forticlient/fortivpn";
-  fctGui = mkNixLdWrapper "forticlient-gui" "/opt/forticlient/gui/FortiClient";
   fctTray = mkNixLdWrapper "forticlient-tray" "/opt/forticlient/fortitray";
+  fctGui = pkgs.writeShellScriptBin "forticlient-gui" ''
+    export NIX_LD="${nixLdLib}/ld.so"
+    export NIX_LD_LIBRARY_PATH="${nixLdLib}"
+    # Ensure fortitray is running so certificate, disclaimer, and MFA prompts appear
+    # even when trayAutostart is disabled.
+    if ! ${pkgs.procps}/bin/pgrep -u "$(${pkgs.coreutils}/bin/id -u)" -x fortitray >/dev/null 2>&1; then
+      ${pkgs.util-linux}/bin/setsid -f ${fctTray}/bin/forticlient-tray >/dev/null 2>&1
+    fi
+    exec /opt/forticlient/gui/FortiClient "$@"
+  '';
 
   fctDesktop = pkgs.makeDesktopItem {
     name = "forticlient-vpn";
@@ -179,12 +188,17 @@ in
     programs.nix-ld.enable = true;
     programs.nix-ld.libraries = baseLibraries ++ cfg.extraLibraries;
 
-    # Ensure runtime directories exist (and /usr/bin/xdg-open for SAML deep-links).
+    # Provide setuid pkexec and /usr/bin/pkexec so the GUI's Settings padlock
+    # (`/usr/bin/pkexec /opt/forticlient/unlock-gui.sh`) can authenticate.
+    security.polkit.enablePkexecWrapper = lib.mkDefault true;
+
+    # Ensure runtime directories exist (plus /usr/bin symlinks for hardcoded paths).
     systemd.tmpfiles.rules = [
       "d /etc/forticlient 0755 root root - -"
       "d /var/lib/forticlient 0755 root root - -"
       "d /var/log/forticlient 0755 root root - -"
       "d /var/run/forticlient 0755 root root - -"
+      "L+ /usr/bin/pkexec - - - - /run/wrappers/bin/pkexec"
     ] ++ lib.optional cfg.enableSamlUrlHandler
       "L+ /usr/bin/xdg-open - - - - /run/current-system/sw/bin/xdg-open";
 
