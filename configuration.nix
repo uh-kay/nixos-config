@@ -103,7 +103,6 @@
   };
 
   nixpkgs.overlays = [
-    inputs.antigravity-nix.overlays.default
     inputs.helium.overlays.default
   ];
 

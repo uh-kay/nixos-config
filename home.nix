@@ -8,7 +8,7 @@
 
   home.packages = with pkgs; [
     ripgrep
-    google-antigravity
+    (callPackage ./pkgs/antigravity.nix { })
     discord
     helium
     keepassxc
@@ -114,20 +114,6 @@
       StartupWMClass = "chrome-music.youtube.com__-Default";
     };
   };
-
-  xdg.dataFile."applications/antigravity.desktop".text = ''
-    [Desktop Entry]
-    Categories=Development;IDE;
-    Comment=Next-generation agentic IDE
-    Exec=antigravity %U
-    Icon=antigravity
-    MimeType=x-scheme-handler/antigravity;
-    Name=Google Antigravity
-    StartupNotify=true
-    StartupWMClass=antigravity-app
-    Type=Application
-    Version=1.5
-  '';
 
   programs.plasma = {
     enable = true;

@@ -16,18 +16,13 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    antigravity-nix = {
-      url = "github:jacopone/antigravity-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     helium = {
       url = "github:schembriaiden/helium-browser-nix-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, plasma-manager, antigravity-nix, helium, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, plasma-manager, helium, ... }@inputs:
     let
       mkHost = host: hostDir: nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs host; };
