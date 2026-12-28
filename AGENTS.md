@@ -14,7 +14,7 @@ Personal **NixOS 26.11** flake configuration with integrated **Home Manager** fo
 
 | File | Purpose |
 | --- | --- |
-| `flake.nix` | Flake inputs (`nixpkgs`, `home-manager`, `plasma-manager`, `helium`) and `nixosConfigurations.{pc,laptop}` outputs. |
+| `flake.nix` | Flake inputs (`nixpkgs`, `home-manager`, `plasma-manager`) and `nixosConfigurations.{pc,laptop}` outputs. |
 | `flake.lock` | Pinned flake input revisions. |
 | `configuration.nix` | Shared system-level NixOS configuration: boot, kernel, networking, Bluetooth, PipeWire, Plasma 6, `nh`, overlays, and system modules (e.g., `programs.localsend`). |
 | `home.nix` | User-level Home Manager configuration for `uhkay`: user packages, `bash`, `git`, `gh`, `ghostty`, `zed-editor`, `direnv`, and custom XDG desktop entries. |

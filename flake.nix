@@ -16,13 +16,9 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    helium = {
-      url = "github:schembriaiden/helium-browser-nix-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
-  outputs = { self, nixpkgs, home-manager, plasma-manager, helium, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, plasma-manager, ... }@inputs:
     let
       mkHost = host: hostDir: nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs host; };

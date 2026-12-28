@@ -1,5 +1,8 @@
 { config, pkgs, lib, host, ... }:
 
+let
+  helium = pkgs.callPackage ./pkgs/helium.nix { };
+in
 {
   home.username = "uhkay";
   home.homeDirectory = "/home/uhkay";
@@ -99,7 +102,7 @@
     name = "YouTube Music";
     genericName = "Music Player";
     comment = "Stream music on YouTube Music";
-    exec = "${lib.getExe pkgs.helium} --app=https://music.youtube.com";
+    exec = "${lib.getExe helium} --app=https://music.youtube.com";
     icon = "${pkgs.writeText "youtube-music.svg" ''
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
         <circle cx="96" cy="96" r="88" fill="#FF0000"/>
