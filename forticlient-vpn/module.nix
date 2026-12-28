@@ -193,11 +193,15 @@ in
     security.polkit.enablePkexecWrapper = lib.mkDefault true;
 
     # Ensure runtime directories exist (plus /usr/bin symlinks for hardcoded paths).
+    # FortiClient's daemons enforce mode 0751 on /run/forticlient and
+    # /var/log/forticlient; if tmpfiles resets /run/forticlient to 0755 on
+    # rebuild, FortiClient deletes and recreates it, wiping live IPC sockets
+    # and service_port.
     systemd.tmpfiles.rules = [
       "d /etc/forticlient 0755 root root - -"
       "d /var/lib/forticlient 0755 root root - -"
-      "d /var/log/forticlient 0755 root root - -"
-      "d /var/run/forticlient 0755 root root - -"
+      "d /var/log/forticlient 0751 root root - -"
+      "d /run/forticlient 0751 root root - -"
       "L+ /usr/bin/pkexec - - - - /run/wrappers/bin/pkexec"
     ] ++ lib.optional cfg.enableSamlUrlHandler
       "L+ /usr/bin/xdg-open - - - - /run/current-system/sw/bin/xdg-open";
@@ -209,9 +213,10 @@ in
       ${pkgs.coreutils}/bin/install -d -m 0755 \
         /opt/forticlient \
         /etc/forticlient \
-        /var/lib/forticlient \
+        /var/lib/forticlient
+      ${pkgs.coreutils}/bin/install -d -m 0751 \
         /var/log/forticlient \
-        /var/run/forticlient
+        /run/forticlient
 
       stamp="/opt/forticlient/.nix-package"
       if [ ! -f "$stamp" ] || [ "$(${pkgs.coreutils}/bin/cat "$stamp")" != "${cfg.package}" ]; then
