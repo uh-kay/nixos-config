@@ -22,6 +22,7 @@
     jq
     mediawriter
     pinta
+    yaak
   ];
 
   programs.bash = {
