@@ -23,6 +23,7 @@
     mediawriter
     pinta
     yaak
+    (callPackage ./pkgs/dbx.nix { })
   ];
 
   programs.bash = {
