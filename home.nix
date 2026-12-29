@@ -122,6 +122,43 @@ in
   programs.plasma = {
     enable = true;
     workspace.lookAndFeel = "org.kde.breezedark.desktop";
+
+    kscreenlocker = {
+      laptop = {
+        autoLock = true;
+        timeout = 5; # minutes
+        lockOnResume = true;
+      };
+      pc = {
+        autoLock = false;
+        lockOnResume = false;
+      };
+    }.${host};
+
+    powerdevil =
+      let
+        sleepAfter30Min = {
+          autoSuspend = {
+            action = "sleep";
+            idleTimeout = 1800; # seconds (30 minutes)
+          };
+        };
+        noSleep = {
+          autoSuspend.action = "nothing";
+        };
+      in
+      {
+        laptop = {
+          AC = sleepAfter30Min;
+          battery = sleepAfter30Min;
+          lowBattery = sleepAfter30Min;
+        };
+        pc = {
+          AC = noSleep;
+          battery = noSleep;
+          lowBattery = noSleep;
+        };
+      }.${host};
   };
 
   programs.direnv.enable = true;
