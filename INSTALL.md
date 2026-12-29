@@ -29,7 +29,7 @@ Personal NixOS 26.11 flake configuration with integrated Home Manager (`pc` / `l
      --option experimental-features "nix-command flakes"
    ```
 
-5. **Reboot** into Plasma 6.
+5. **Reboot**.
 
 ## Day-to-Day Usage
 
