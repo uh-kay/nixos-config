@@ -26,6 +26,7 @@ in
     mediawriter
     pinta
     yaak
+    foliate
     (callPackage ./pkgs/dbx.nix { })
   ];
 
