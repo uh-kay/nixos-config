@@ -126,6 +126,17 @@ in
     # Disable the default top-left Overview hot corner (9 = ElectricNone)
     configFile.kwinrc."Effect-overview".BorderActivate = 9;
 
+    # Use KRunner at top center and bind Meta to launch it (freeing Meta from Application Launcher)
+    krunner = {
+      position = "top";
+      shortcuts.launch = [
+        "Meta"
+        "Alt+Space"
+        "Alt+F2"
+      ];
+    };
+    shortcuts.plasmashell."activate application launcher" = "Alt+F1";
+
     kscreenlocker = {
       laptop = {
         autoLock = true;
