@@ -123,6 +123,9 @@ in
     enable = true;
     workspace.lookAndFeel = "org.kde.breezedark.desktop";
 
+    # Disable the default top-left Overview hot corner (9 = ElectricNone)
+    configFile.kwinrc."Effect-overview".BorderActivate = 9;
+
     kscreenlocker = {
       laptop = {
         autoLock = true;
