@@ -30,12 +30,18 @@ in
     (callPackage ./pkgs/dbx.nix { })
   ];
 
-  programs.bash = {
+  home.shellAliases = {
+    rebuild = "nh os switch -H ${host}";
+    update = "nh os switch --update -H ${host}";
+  };
+
+  programs.bash.enable = true;
+
+  programs.zsh = {
     enable = true;
-    shellAliases = {
-      rebuild = "nh os switch -H ${host}";
-      update = "nh os switch --update -H ${host}";
-    };
+    initContent = ''
+      PROMPT='%~ > '
+    '';
   };
 
   programs.git = {
