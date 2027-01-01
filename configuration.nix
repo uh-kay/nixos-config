@@ -37,6 +37,11 @@
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
 
+  # Install system fonts
+  fonts.packages = with pkgs; [
+    maple-mono.NF
+  ];
+
   # Enable the KDE Plasma 6 Desktop Environment (Wayland).
   services.displayManager.plasma-login-manager.enable = true;
   services.displayManager.defaultSession = "plasma";

@@ -55,6 +55,7 @@ in
     enable = true;
     settings = {
       theme = "Catppuccin Mocha";
+      font-family = "Maple Mono NF";
     };
   };
 
@@ -76,6 +77,7 @@ in
       phpantom-lsp
     ];
     userSettings = {
+      buffer_font_family = "Maple Mono NF";
       theme = {
         mode = "dark";
         light = "Catppuccin Latte";
