@@ -30,7 +30,7 @@ in
     package = lib.mkOption {
       type = lib.types.package;
       default = pkgs.callPackage ./package.nix (
-        lib.optionalAttrs (cfg.firmware != null) { firmware = cfg.firmware; }
+        lib.optionalAttrs (cfg.firmware != null) { inherit (cfg) firmware; }
       );
       defaultText = lib.literalExpression "pkgs.callPackage ./package.nix { }";
       description = "The synaTudor libfprint-tod driver package to use.";

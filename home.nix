@@ -1,4 +1,4 @@
-{ config, pkgs, lib, host, ... }:
+{ pkgs, lib, host, ... }:
 
 let
   helium = pkgs.callPackage ./pkgs/helium.nix { };

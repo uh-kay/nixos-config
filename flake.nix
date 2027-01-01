@@ -43,5 +43,23 @@
         pc = mkHost "pc" ./hosts/pc;
         laptop = mkHost "laptop" ./hosts/laptop;
       };
+
+      checks.x86_64-linux =
+        let
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        in
+        {
+          statix = pkgs.runCommand "statix-check" { nativeBuildInputs = [ pkgs.statix ]; } ''
+            cd ${self}
+            statix check .
+            touch $out
+          '';
+
+          deadnix = pkgs.runCommand "deadnix-check" { nativeBuildInputs = [ pkgs.deadnix ]; } ''
+            cd ${self}
+            deadnix --fail --exclude hosts/*/hardware-configuration.nix -- .
+            touch $out
+          '';
+        };
     };
 }
