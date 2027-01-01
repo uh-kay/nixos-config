@@ -42,6 +42,7 @@
       nixosConfigurations = {
         pc = mkHost "pc" ./hosts/pc;
         laptop = mkHost "laptop" ./hosts/laptop;
+        laptop-2 = mkHost "laptop-2" ./hosts/laptop-2;
       };
 
       checks.x86_64-linux =

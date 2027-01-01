@@ -4,7 +4,7 @@ Guidance for AI coding agents working in this repository.
 
 ## Overview
 
-Personal **NixOS 26.11** flake configuration with integrated **Home Manager** for hosts `pc` and `laptop` (`x86_64-linux`) and user `uhkay`.
+Personal **NixOS 26.11** flake configuration with integrated **Home Manager** for hosts `pc`, `laptop`, and `laptop-2` (`x86_64-linux`) and user `uhkay`.
 
 - Desktop: KDE Plasma 6
 - Theme preference: Catppuccin Mocha (Ghostty, Zed)
@@ -14,11 +14,11 @@ Personal **NixOS 26.11** flake configuration with integrated **Home Manager** fo
 
 | File | Purpose |
 | --- | --- |
-| `flake.nix` | Flake inputs (`nixpkgs`, `home-manager`, `plasma-manager`) and `nixosConfigurations.{pc,laptop}` outputs. |
+| `flake.nix` | Flake inputs (`nixpkgs`, `home-manager`, `plasma-manager`) and `nixosConfigurations.{pc,laptop,laptop-2}` outputs. |
 | `flake.lock` | Pinned flake input revisions. |
 | `configuration.nix` | Shared system-level NixOS configuration: boot, kernel, networking, Bluetooth, PipeWire, Plasma 6, `nh`, overlays, and system modules (e.g., `programs.localsend`). |
 | `home.nix` | User-level Home Manager configuration for `uhkay`: user packages, `bash`, `git`, `gh`, `ghostty`, `zed-editor`, `direnv`, and custom XDG desktop entries. |
-| `hosts/<host>/default.nix` | Per-host NixOS entrypoint (hardware import and host-specific settings) for `pc` and `laptop`. |
+| `hosts/<host>/default.nix` | Per-host NixOS entrypoint (hardware import and host-specific settings) for `pc`, `laptop`, and `laptop-2`. |
 | `hosts/<host>/hardware-configuration.nix` | Auto-generated hardware scan (`nixos-generate-config`). **Do not edit manually.** |
 | `modules/` | Custom local NixOS modules (`modules/default.nix` imports each `modules/<name>/`, containing `default.nix` and `package.nix`), imported globally by `flake.nix` and toggled per host via `services.<name>.enable`. |
 | `pkgs/` | Standalone custom user packages called from `home.nix`. |
@@ -35,7 +35,7 @@ Personal **NixOS 26.11** flake configuration with integrated **Home Manager** fo
   ```bash
   nh os build -H <host>
   ```
-  (Use `pc` or `laptop` for `<host>`; equivalent to `nixos-rebuild build --flake .#<host>`.)
+  (Use `pc`, `laptop`, or `laptop-2` for `<host>`; equivalent to `nixos-rebuild build --flake .#<host>`.)
 - **Switch to the new configuration (requires `sudo` — only run when explicitly asked):**
   ```bash
   nh os switch -H <host>

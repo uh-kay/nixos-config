@@ -142,17 +142,22 @@ in
     };
     shortcuts.plasmashell."activate application launcher" = "Alt+F1";
 
-    kscreenlocker = {
-      laptop = {
-        autoLock = true;
-        timeout = 5; # minutes
-        lockOnResume = true;
-      };
-      pc = {
-        autoLock = false;
-        lockOnResume = false;
-      };
-    }.${host};
+    kscreenlocker =
+      let
+        laptopSettings = {
+          autoLock = true;
+          timeout = 5; # minutes
+          lockOnResume = true;
+        };
+      in
+      {
+        laptop = laptopSettings;
+        laptop-2 = laptopSettings;
+        pc = {
+          autoLock = false;
+          lockOnResume = false;
+        };
+      }.${host};
 
     powerdevil =
       let
@@ -165,13 +170,15 @@ in
         noSleep = {
           autoSuspend.action = "nothing";
         };
-      in
-      {
-        laptop = {
+        laptopSettings = {
           AC = sleepAfter30Min;
           battery = sleepAfter30Min;
           lowBattery = sleepAfter30Min;
         };
+      in
+      {
+        laptop = laptopSettings;
+        laptop-2 = laptopSettings;
         pc = {
           AC = noSleep;
           battery = noSleep;
