@@ -180,7 +180,10 @@ in
       }.${host};
   };
 
-  programs.direnv.enable = true;
+  programs.direnv = {
+    enable = true;
+    config.global.hide_env_diff = true;
+  };
 
   programs.home-manager.enable = true;
 }
