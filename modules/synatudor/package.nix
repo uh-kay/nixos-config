@@ -5,6 +5,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
   fetchurl,
   meson,
   ninja,
@@ -45,6 +46,31 @@ stdenv.mkDerivation {
     inherit rev;
     hash = srcHash;
   };
+
+  patches = [
+    # PR #75: Implement WdfUsbTargetPipeAbortSynchronously so cancelled captures
+    # (0x800703e3) abort pending USB interrupt reads instead of causing
+    # LIBUSB_TRANSFER_ERROR / 0x80098036 and SIGABRT on the next enroll/verify.
+    (fetchpatch {
+      name = "synatudor-usb-pipe-abort-synchronously.patch";
+      url = "https://github.com/Popax21/synaTudor/commit/84f120329009382c9238754efe20d75ce6b5ba34.patch";
+      hash = "sha256-sxhrli6/97sjuhNLztrqZKX17poAtrtxE6im1LVldeY=";
+    })
+    # PR #80: Allow restart_syscall in the seccomp sandbox (fixes SIGSYS crashes
+    # on glibc >= 2.44 when libusb's ppoll is interrupted).
+    (fetchpatch {
+      name = "synatudor-seccomp-allow-restart-syscall.patch";
+      url = "https://github.com/Popax21/synaTudor/commit/4e3c8d9501630d06eb6fb85512a6076a76e60bcc.patch";
+      hash = "sha256-QJd+sE5PG2IUnFYkWYd6ZMmhmItk9K/q7uJNaTDDvAQ=";
+    })
+    # PR #80: Re-arm verify on recoverable capture aborts (0x800703e3) instead of
+    # killing tudor_host with SIGABRT.
+    (fetchpatch {
+      name = "synatudor-rearm-verify-on-capture-abort.patch";
+      url = "https://github.com/Popax21/synaTudor/commit/b0b74c45d95d2d1b2f9211da21442824ee6f6a3b.patch";
+      hash = "sha256-RAMFSCqGMYSZHdR/IAtdIo833qPXsVck7TBmUeRxqGY=";
+    })
+  ];
 
   nativeBuildInputs = [
     meson
