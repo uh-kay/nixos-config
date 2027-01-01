@@ -1,0 +1,8 @@
+{ ... }:
+
+{
+  imports = [
+    ./forticlient-vpn
+    ./synatudor
+  ];
+}

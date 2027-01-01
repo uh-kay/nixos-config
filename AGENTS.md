@@ -20,6 +20,8 @@ Personal **NixOS 26.11** flake configuration with integrated **Home Manager** fo
 | `home.nix` | User-level Home Manager configuration for `uhkay`: user packages, `bash`, `git`, `gh`, `ghostty`, `zed-editor`, `direnv`, and custom XDG desktop entries. |
 | `hosts/<host>/default.nix` | Per-host NixOS entrypoint (hardware import and host-specific settings) for `pc` and `laptop`. |
 | `hosts/<host>/hardware-configuration.nix` | Auto-generated hardware scan (`nixos-generate-config`). **Do not edit manually.** |
+| `modules/` | Custom local NixOS modules (`modules/default.nix` imports each `modules/<name>/`, containing `default.nix` and `package.nix`), imported globally by `flake.nix` and toggled per host via `services.<name>.enable`. |
+| `pkgs/` | Standalone custom user packages called from `home.nix`. |
 
 ## Common Commands
 
@@ -51,6 +53,8 @@ Personal **NixOS 26.11** flake configuration with integrated **Home Manager** fo
 
 - **`configuration.nix`**: Shared system services, kernel/boot settings, desktop environment, MIME defaults, firewall rules, `nixpkgs.overlays`, and NixOS modules.
 - **`hosts/<host>/default.nix`**: Per-machine settings (hardware import and host-specific service/hardware overrides).
+- **`modules/<name>/`**: Self-contained custom NixOS modules (`default.nix` + `package.nix`) registered in `modules/default.nix`.
+- **`pkgs/`**: Standalone custom user packages without system service integration.
 - **`home.nix`**: User-installed applications (`home.packages`), shell aliases, editor/terminal settings, Git/GitHub config, and user `.desktop` entries (`xdg.desktopEntries` / `xdg.dataFile`).
 - **`flake.nix`**: External flake inputs. Add `inputs.nixpkgs.follows = "nixpkgs";` on new inputs unless there is a specific reason not to.
 

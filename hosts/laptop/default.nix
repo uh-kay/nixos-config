@@ -3,8 +3,6 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../../forticlient-vpn/module.nix
-    ../../synatudor/module.nix
   ];
 
   # Required by FortiClient's GTK2 tray binary (fortitray) on NixOS 26.11

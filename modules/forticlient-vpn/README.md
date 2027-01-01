@@ -1,6 +1,6 @@
 # forticlient-vpn
 
-Nix flake packaging the official **Fortinet FortiClient VPN** (free VPN-only edition) for `x86_64-linux`, with a NixOS module providing the `fctsched` systemd service, Electron GUI, GTK2 system tray, CLI wrappers, and desktop integration.
+Local NixOS module and package for the official **Fortinet FortiClient VPN** (free VPN-only edition) on `x86_64-linux`, providing the `fctsched` systemd service, Electron GUI, GTK2 system tray, CLI wrappers, and desktop integration.
 
 ## Package Details
 
@@ -9,38 +9,14 @@ Nix flake packaging the official **Fortinet FortiClient VPN** (free VPN-only edi
 - **Architecture:** `x86_64-linux`
 - **Execution model:** Unmodified upstream binaries run via `programs.nix-ld` so FortiClient's signed `exe.manifest` integrity hashes remain intact.
 
-## Usage in NixOS (`flake.nix`)
+## Usage
 
-Add `forticlient-vpn` as a flake input and import its NixOS module:
-
-```nix
-{
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-
-    forticlient-vpn = {
-      url = "path:./forticlient-vpn";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
-
-  outputs = { self, nixpkgs, forticlient-vpn, ... }: {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      modules = [
-        ./configuration.nix
-        forticlient-vpn.nixosModules.default
-      ];
-    };
-  };
-}
-```
-
-Then enable it in `configuration.nix`:
+This module is automatically imported via `modules/default.nix` in `flake.nix`. Enable it on a host (e.g., `hosts/laptop/default.nix`):
 
 ```nix
 {
-  nixpkgs.config.allowUnfree = true;
+  # Required by FortiClient's GTK2 tray binary (fortitray) on NixOS 26.11
+  nixpkgs.config.problems.handlers."gtk+".broken = "ignore";
 
   services.forticlient-vpn.enable = true;
 }
